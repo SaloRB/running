@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Running Dashboard for Pace, Distance and Heart Rate | Stride Scope</title>
+    <meta
+      name="description"
+      content="Track weekly running distance, average pace, heart rate zones and recent workouts in Stride Scope, a focused dashboard for training analysis."
+    />
+    <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large" />
+    <meta name="application-name" content="Stride Scope" />
+    <meta name="theme-color" content="#07111f" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Stride Scope" />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:title" content="Running Dashboard for Pace, Distance and Heart Rate" />
+    <meta
+      property="og:description"
+      content="Explore weekly running volume, effort distribution and recent workouts in a focused training dashboard."
+    />
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:title" content="Running Dashboard for Pace, Distance and Heart Rate" />
+    <meta
+      name="twitter:description"
+      content="Explore weekly running volume, effort distribution and recent workouts in a focused training dashboard."
+    />
+    <link rel="stylesheet" href="styles.css" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "SoftwareApplication",
+        "name": "Stride Scope",
+        "applicationCategory": "HealthApplication",
+        "operatingSystem": "Web Browser",
+        "inLanguage": "en",
+        "description": "Stride Scope is a running dashboard that tracks weekly distance, average pace, heart rate zones and recent workouts.",
+        "featureList": [
+          "Weekly distance trend",
+          "Heart rate zone breakdown",
+          "Recent running activity table",
+          "Training filter controls"
+        ]
+      }
+    </script>
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "WebPage",
+        "name": "Stride Scope Dashboard",
+        "inLanguage": "en",
+        "description": "Running dashboard with weekly distance trends, heart rate zone analysis and recent run tracking.",
+        "about": {
+          "@type": "Thing",
+          "name": "Running training analytics"
+        }
+      }
+    </script>
+  </head>
+  <body data-page="dashboard">
+    <div class="app-shell">
+      <header class="topbar">
+        <div class="topbar-main">
+          <nav class="page-nav" aria-label="Primary">
+            <a class="page-nav-link active" href="index.html">Dashboard</a>
+            <a class="page-nav-link" href="activities.html">Activities</a>
+            <a class="page-nav-link" href="goals.html">Goals</a>
+          </nav>
+          <p class="eyebrow">Runner Intelligence</p>
+          <h1>Stride Scope</h1>
+          <p class="subtitle">A focused performance view across weekly load, effort distribution, and recent work.</p>
+        </div>
+        <div class="topbar-meta card">
+          <span class="meta-label">Current block</span>
+          <strong id="dateRangeLabel">Last 4 weeks</strong>
+          <span class="meta-detail" id="activityMeta">12 activities tracked</span>
+        </div>
+      </header>
+
+      <main class="dashboard-grid">
+        <section class="hero-panel card">
+          <div class="hero-copy">
+            <span class="status-dot"></span>
+            <span class="hero-kicker">Training status</span>
+            <h2>Consistency is high, intensity is controlled.</h2>
+            <p>
+              Weekly volume is trending upward while heart rate distribution remains centered in aerobic work.
+            </p>
+          </div>
+          <div class="hero-stat-cluster">
+            <div>
+              <span class="hero-stat-label">Longest run</span>
+              <strong id="longestRun">18.4 km</strong>
+            </div>
+            <div>
+              <span class="hero-stat-label">Best pace</span>
+              <strong id="bestPace">4:36 /km</strong>
+            </div>
+          </div>
+        </section>
+
+        <section class="controls card">
+          <div>
+            <p class="section-label">Time range</p>
+            <div class="segmented" id="rangeFilters" aria-label="Time range filters">
+              <button class="active" data-range="week">Week</button>
+              <button data-range="month">Month</button>
+            </div>
+          </div>
+          <div>
+            <p class="section-label">Run type</p>
+            <div class="chip-row" id="typeFilters" aria-label="Run type filters">
+              <button class="active" data-type="all">All</button>
+              <button data-type="easy">Easy</button>
+              <button data-type="tempo">Tempo</button>
+              <button data-type="long">Long</button>
+              <button data-type="interval">Interval</button>
+            </div>
+          </div>
+        </section>
+
+        <section class="stats-grid" id="summaryCards">
+          <article class="stat-card card accent-cyan">
+            <span>Total distance</span>
+            <strong id="totalDistance">0 km</strong>
+            <small id="distanceDelta">0 vs prior period</small>
+          </article>
+          <article class="stat-card card accent-violet">
+            <span>Average pace</span>
+            <strong id="averagePace">0:00 /km</strong>
+            <small>Weighted by total moving time</small>
+          </article>
+          <article class="stat-card card accent-amber">
+            <span>Total time</span>
+            <strong id="totalTime">0h 00m</strong>
+            <small>Moving time across filtered runs</small>
+          </article>
+          <article class="stat-card card accent-rose">
+            <span>Average heart rate</span>
+            <strong id="averageHeartRate">0 bpm</strong>
+            <small>Mean effort for completed sessions</small>
+          </article>
+          <article class="stat-card card accent-emerald progress-card">
+            <span>Weekly progress</span>
+            <strong id="weeklyProgress">0%</strong>
+            <div class="progress-track">
+              <div class="progress-bar" id="progressBar"></div>
+            </div>
+            <small id="progressLabel">0 km of 50 km goal</small>
+          </article>
+        </section>
+
+        <section class="chart-card card wide-panel">
+          <div class="panel-header">
+            <div>
+              <p class="section-label">Volume trend</p>
+              <h3>Weekly distance trend</h3>
+            </div>
+            <span class="panel-note" id="trendNote">Building volume gradually</span>
+          </div>
+          <div class="chart-wrap">
+            <svg id="distanceChart" viewBox="0 0 640 260" role="img" aria-label="Weekly distance trend chart"></svg>
+          </div>
+        </section>
+
+        <section class="chart-card card side-panel">
+          <div class="panel-header">
+            <div>
+              <p class="section-label">Effort distribution</p>
+              <h3>Heart rate zones</h3>
+            </div>
+            <span class="panel-note">Time spent by zone</span>
+          </div>
+          <div id="zoneChart" class="zone-chart" aria-label="Heart rate zone chart"></div>
+        </section>
+
+        <section class="table-card card full-panel">
+          <div class="panel-header">
+            <div>
+              <p class="section-label">Session log</p>
+              <h3>Recent runs</h3>
+            </div>
+            <span class="panel-note" id="runCountLabel">0 activities</span>
+          </div>
+
+          <div class="table-shell" id="tableShell">
+            <table>
+              <thead>
+                <tr>
+                  <th>Date</th>
+                  <th>Route</th>
+                  <th>Type</th>
+                  <th>Distance</th>
+                  <th>Duration</th>
+                  <th>Pace</th>
+                  <th>Avg HR</th>
+                  <th>Elev Gain</th>
+                </tr>
+              </thead>
+              <tbody id="runsTableBody"></tbody>
+            </table>
+            <div class="empty-state hidden" id="emptyState">
+              <h4>No runs match this filter</h4>
+              <p>Try switching the time range or selecting a broader run type.</p>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <script src="app.js"></script>
+  </body>
+</html>

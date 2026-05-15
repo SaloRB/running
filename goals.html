@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Running Goals Tracker and Training Targets | Stride Scope</title>
+    <meta
+      name="description"
+      content="Monitor weekly running goals, readiness, milestone progress and next training actions with the Stride Scope goals tracker."
+    />
+    <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large" />
+    <meta name="application-name" content="Stride Scope" />
+    <meta name="theme-color" content="#07111f" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Stride Scope" />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:title" content="Running Goals Tracker and Training Targets" />
+    <meta
+      property="og:description"
+      content="Track running readiness, milestone progress and recommended next moves in the Stride Scope goals view."
+    />
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:title" content="Running Goals Tracker and Training Targets" />
+    <meta
+      name="twitter:description"
+      content="Track running readiness, milestone progress and recommended next moves in the Stride Scope goals view."
+    />
+    <link rel="stylesheet" href="styles.css" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "WebPage",
+        "name": "Stride Scope Goals",
+        "inLanguage": "en",
+        "description": "Running goals page for tracking weekly targets, readiness, milestones and recommended next actions.",
+        "about": {
+          "@type": "Thing",
+          "name": "Running training goals"
+        }
+      }
+    </script>
+  </head>
+  <body data-page="goals">
+    <div class="app-shell">
+      <header class="topbar">
+        <div class="topbar-main">
+          <nav class="page-nav" aria-label="Primary">
+            <a class="page-nav-link" href="index.html">Dashboard</a>
+            <a class="page-nav-link" href="activities.html">Activities</a>
+            <a class="page-nav-link active" href="goals.html">Goals</a>
+          </nav>
+          <p class="eyebrow">Goal Center</p>
+          <h1>Goals</h1>
+          <p class="subtitle">A sharp overview of what matters now: weekly volume, race-shaping habits, and the exact moves that keep this block progressing.</p>
+        </div>
+        <div class="topbar-meta card goals-meta">
+          <span class="meta-label">Current focus</span>
+          <strong id="goalsHeadline">Loading goals</strong>
+          <span class="meta-detail" id="goalsSubhead">Preparing milestone view</span>
+        </div>
+      </header>
+
+      <main class="dashboard-grid goals-layout">
+        <section class="card goals-hero wide-panel">
+          <div class="goals-hero-copy">
+            <p class="section-label">Training trajectory</p>
+            <h2 id="goalsHeroTitle">Keep building durable fitness without wasting good momentum.</h2>
+            <p id="goalsHeroText">This page turns recent runs into concrete targets, tradeoffs, and next actions.</p>
+            <div class="goal-chip-row" id="goalsHeroChips"></div>
+          </div>
+
+          <div class="goals-orbit">
+            <div class="goal-orbit-shell">
+              <svg class="goal-orbit-chart" viewBox="0 0 132 132" aria-hidden="true">
+                <defs>
+                  <linearGradient id="goalOrbitGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+                    <stop offset="0%" stop-color="#3dd598"></stop>
+                    <stop offset="100%" stop-color="#72ebff"></stop>
+                  </linearGradient>
+                </defs>
+                <circle class="goal-orbit-track" cx="66" cy="66" r="48"></circle>
+                <circle class="goal-orbit-ring" id="goalOrbitRing" cx="66" cy="66" r="48"></circle>
+              </svg>
+              <div class="goal-orbit-core">
+                <span>Readiness</span>
+                <strong id="goalsReadinessScore">0</strong>
+                <small id="goalsReadinessLabel">Calculating</small>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="card goal-spotlight side-panel">
+          <div class="panel-header">
+            <div>
+              <p class="section-label">Immediate milestone</p>
+              <h3 id="goalsSpotlightTitle">Weekly checkpoint</h3>
+            </div>
+            <span class="panel-note" id="goalsSpotlightWindow">Next 7 days</span>
+          </div>
+          <div class="goal-spotlight-body">
+            <strong id="goalsSpotlightValue">0 km left</strong>
+            <p id="goalsSpotlightCopy">Loading milestone guidance.</p>
+          </div>
+        </section>
+
+        <section class="goal-card-grid full-panel" id="goalCardGrid"></section>
+
+        <section class="card goals-recommendations wide-panel">
+          <div class="panel-header">
+            <div>
+              <p class="section-label">Action plan</p>
+              <h3>Recommended next moves</h3>
+            </div>
+            <span class="panel-note">Based on current block</span>
+          </div>
+          <div class="recommendation-stack" id="goalRecommendations"></div>
+        </section>
+
+        <section class="card goals-balance side-panel">
+          <div class="panel-header">
+            <div>
+              <p class="section-label">Goal balance</p>
+              <h3>Progress mix</h3>
+            </div>
+            <span class="panel-note">Volume, quality, consistency</span>
+          </div>
+          <div class="goal-balance-stack" id="goalBalanceStack"></div>
+        </section>
+
+        <section class="card goals-timeline full-panel">
+          <div class="panel-header">
+            <div>
+              <p class="section-label">Milestone map</p>
+              <h3>Goal timeline</h3>
+            </div>
+            <span class="panel-note">Short-term checkpoints</span>
+          </div>
+          <div class="goal-timeline" id="goalTimeline"></div>
+        </section>
+      </main>
+    </div>
+
+    <script src="app.js"></script>
+  </body>
+</html>

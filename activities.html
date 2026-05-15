@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Running Activity Log and Workout History | Stride Scope</title>
+    <meta
+      name="description"
+      content="Browse recent runs, featured workouts, training mix and session highlights in the Stride Scope running activity log."
+    />
+    <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large" />
+    <meta name="application-name" content="Stride Scope" />
+    <meta name="theme-color" content="#07111f" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Stride Scope" />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:title" content="Running Activity Log and Workout History" />
+    <meta
+      property="og:description"
+      content="Review recent runs, workout highlights and category splits in the Stride Scope activity archive."
+    />
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:title" content="Running Activity Log and Workout History" />
+    <meta
+      name="twitter:description"
+      content="Review recent runs, workout highlights and category splits in the Stride Scope activity archive."
+    />
+    <link rel="stylesheet" href="styles.css" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "CollectionPage",
+        "name": "Stride Scope Activities",
+        "inLanguage": "en",
+        "description": "Running activity log with featured sessions, workout type splits and a recent training feed.",
+        "about": {
+          "@type": "Thing",
+          "name": "Running workouts"
+        }
+      }
+    </script>
+  </head>
+  <body data-page="activities">
+    <div class="app-shell">
+      <header class="topbar">
+        <div class="topbar-main">
+          <nav class="page-nav" aria-label="Primary">
+            <a class="page-nav-link" href="index.html">Dashboard</a>
+            <a class="page-nav-link active" href="activities.html">Activities</a>
+            <a class="page-nav-link" href="goals.html">Goals</a>
+          </nav>
+          <p class="eyebrow">Session Archive</p>
+          <h1>Activities</h1>
+          <p class="subtitle">A richer training log with standout sessions, category splits, and a high-contrast visual feed.</p>
+        </div>
+        <div class="topbar-meta card activities-meta">
+          <span class="meta-label">Collection</span>
+          <strong id="activitiesHeadline">Performance library</strong>
+          <span class="meta-detail" id="activitiesSubhead">13 sessions curated</span>
+        </div>
+      </header>
+
+      <main class="activities-layout">
+        <section class="activities-hero card">
+          <div class="activities-hero-copy">
+            <p class="section-label">Training pulse</p>
+            <h2 id="activitiesHeroTitle">Your recent block mixes sharp speed with long aerobic support.</h2>
+            <p id="activitiesHeroText">
+              The feed below highlights the sessions shaping fitness right now, from high-output workouts to durable endurance work.
+            </p>
+          </div>
+          <div class="activities-orbital">
+            <div class="orbital-ring orbital-ring-one"></div>
+            <div class="orbital-ring orbital-ring-two"></div>
+            <div class="orbital-core">
+              <span>Total load</span>
+              <strong id="activitiesTotalDistance">0 km</strong>
+              <small id="activitiesTotalTime">0h 00m logged</small>
+            </div>
+          </div>
+        </section>
+
+        <section class="activities-insights">
+          <article class="card insight-card insight-feature">
+            <p class="section-label">Featured session</p>
+            <h3 id="featuredRoute">-</h3>
+            <p class="insight-copy" id="featuredNarrative">-</p>
+            <div class="insight-metrics">
+              <span id="featuredDistance">0 km</span>
+              <span id="featuredPace">0:00 /km</span>
+              <span id="featuredHeartRate">0 bpm</span>
+            </div>
+          </article>
+
+          <article class="card insight-card">
+            <p class="section-label">Mix</p>
+            <div class="split-stack" id="typeSplit"></div>
+          </article>
+
+          <article class="card insight-card">
+            <p class="section-label">Highlights</p>
+            <div class="highlight-list" id="activityHighlights"></div>
+          </article>
+        </section>
+
+        <section class="card activity-feed-card">
+          <div class="panel-header">
+            <div>
+              <p class="section-label">Timeline</p>
+              <h3>Recent activity feed</h3>
+            </div>
+            <span class="panel-note" id="activitiesFeedLabel">0 sessions</span>
+          </div>
+          <div class="activity-feed" id="activityFeed"></div>
+        </section>
+      </main>
+    </div>
+
+    <script src="app.js"></script>
+  </body>
+</html>
